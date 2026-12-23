@@ -1,0 +1,57 @@
+x-backend: &backend
+  build: ./backend
+  environment: &backend-env
+    DEBUG: "0"
+    SECRET_KEY: ${SECRET_KEY:-local-only-secret-change-before-deploying}
+    PAYMENT_WEBHOOK_SECRET: ${PAYMENT_WEBHOOK_SECRET:-local-only-webhook-secret}
+    POSTGRES_HOST: db
+    REDIS_URL: redis://redis:6379
+    GROQ_API_KEY: ${GROQ_API_KEY:-}
+    GROQ_MODEL: ${GROQ_MODEL:-openai/gpt-oss-20b}
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rowlock
+      POSTGRES_USER: rowlock
+      POSTGRES_PASSWORD: rowlock
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rowlock -d rowlock"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  # Runs once: creates tables and demo data, then exits.
+  setup:
+    <<: *backend
+    command: sh -c "python manage.py migrate && python manage.py seed_demo"
+    depends_on:
+      db: { condition: service_healthy }
+      redis: { condition: service_healthy }
+
+  api:
+    <<: *backend
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  worker:
+    <<: *backend
+    command: celery -A config worker -B -s /tmp/celerybeat -l info -c 2
+    depends_on:
+      setup: { condition: service_completed_successfully }
+
+  web:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [api]
+
+volumes:
+  db-data:

@@ -1,0 +1,29 @@
+{
+  "parser": "openai/gpt-oss-20b",
+  "prompt": "aa02d6a7",
+  "split": "test",
+  "queries": 60,
+  "all_filters_correct_pct": 91.7,
+  "field_accuracy_pct": {
+    "category": 100.0,
+    "city": 98.3,
+    "when": 100.0,
+    "max_price": 98.3,
+    "keyword": 95.0
+  },
+  "correct_by_type": {
+    "alias": "4/5",
+    "indirect": "3/5",
+    "keyword": "7/8",
+    "mixed": "7/7",
+    "plain": "10/10",
+    "price": "6/7",
+    "sparse": "5/5",
+    "trap": "7/7",
+    "typo": "6/6"
+  },
+  "latency_ms": {
+    "p50": 503.98,
+    "p95": 707.71
+  }
+}

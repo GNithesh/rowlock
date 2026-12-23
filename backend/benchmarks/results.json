@@ -1,0 +1,95 @@
+{
+  "machine": {
+    "cpus": 8,
+    "os": "Linux",
+    "python": "3.13.18",
+    "server_processes": 2,
+    "db_pool_per_process": 20
+  },
+  "users_per_rush": 500,
+  "rounds": 5,
+  "same_seat": {
+    "naive": {
+      "requests": 2500,
+      "responses": {
+        "409": 2444,
+        "201": 56
+      },
+      "p50_ms": 780,
+      "p95_ms": 1454,
+      "seats_sold_twice": 5,
+      "seats_on_sale": 5
+    },
+    "lock": {
+      "requests": 2500,
+      "responses": {
+        "409": 2495,
+        "201": 5
+      },
+      "p50_ms": 752,
+      "p95_ms": 1377,
+      "seats_sold_twice": 0,
+      "seats_on_sale": 5
+    },
+    "final": {
+      "requests": 2500,
+      "responses": {
+        "409": 2495,
+        "201": 5
+      },
+      "p50_ms": 609,
+      "p95_ms": 937,
+      "seats_sold_twice": 0,
+      "seats_on_sale": 5
+    }
+  },
+  "fifty_seat_show": {
+    "naive": {
+      "requests": 2500,
+      "responses": {
+        "409": 2349,
+        "201": 151
+      },
+      "p50_ms": 756,
+      "p95_ms": 1315,
+      "seats_sold_twice": 56,
+      "seats_on_sale": 250
+    },
+    "lock": {
+      "requests": 2500,
+      "responses": {
+        "409": 2382,
+        "201": 118
+      },
+      "p50_ms": 832,
+      "p95_ms": 1545,
+      "seats_sold_twice": 0,
+      "seats_on_sale": 250
+    },
+    "final": {
+      "requests": 2500,
+      "responses": {
+        "409": 2381,
+        "201": 119
+      },
+      "p50_ms": 849,
+      "p95_ms": 1582,
+      "seats_sold_twice": 0,
+      "seats_on_sale": 250
+    }
+  },
+  "event_list": {
+    "no_cache": {
+      "ok": 2000,
+      "per_second": 440,
+      "p50_ms": 109,
+      "p95_ms": 179
+    },
+    "cached": {
+      "ok": 2000,
+      "per_second": 741,
+      "p50_ms": 60,
+      "p95_ms": 132
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "parser": "rules",
+  "prompt": null,
+  "split": "test",
+  "queries": 60,
+  "all_filters_correct_pct": 43.3,
+  "field_accuracy_pct": {
+    "category": 81.7,
+    "city": 90.0,
+    "when": 88.3,
+    "max_price": 86.7,
+    "keyword": 83.3
+  },
+  "correct_by_type": {
+    "alias": "5/5",
+    "indirect": "1/5",
+    "keyword": "0/8",
+    "mixed": "1/7",
+    "plain": "10/10",
+    "price": "1/7",
+    "sparse": "3/5",
+    "trap": "5/7",
+    "typo": "0/6"
+  },
+  "latency_ms": {
+    "p50": 0.04,
+    "p95": 0.39
+  }
+}
